@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  body { font-family: 'Montserrat', sans-serif; padding: 30px; background-color: rgb(250, 252, 255); color: rgb(40, 50, 65); }
+  h2 { font-family: 'Playfair Display', serif; color: rgb(10, 34, 64); font-size: 32px; margin-bottom: 20px; }
+  .form-row { display: flex; gap: 15px; margin-bottom: 15px; }
+  .form-group { flex: 1; display: flex; flex-direction: column; }
+  label { font-size: 11px; font-weight: 600; color: rgb(70, 85, 105); margin-bottom: 6px; text-transform: uppercase; }
+  input, select { padding: 10px 14px; font-size: 14px; border: 1px solid rgb(200, 210, 225); border-radius: 6px; outline: none; }
+  .btn-actualizar { background: #27ae60; color: white; border: none; padding: 12px 24px; font-size: 15px; font-weight: 600; border-radius: 6px; cursor: pointer; text-decoration: none; display: inline-block; }
+  .btn-cancelar { background: #7f8c8d; color: white; padding: 12px 24px; font-size: 15px; font-weight: 600; border-radius: 6px; text-decoration: none; display: inline-block; margin-left: 10px; }
+</style>
+</head>
+<body>
+  <h2>Modificar Expediente Clínico</h2>
+  
+  <form action="/pacientes/actualizar/{{ paciente._id }}" method="POST">
+    <div class="form-row">
+      <div class="form-group"><label>Nombre(s)</label><input type="text" name="nombre" value="{{ nombre }}" required></div>
+      <div class="form-group"><label>Apellidos</label><input type="text" name="apellidos" value="{{ apellidos }}" required></div>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Género</label>
+        <select name="genero" required>
+          <option {% if paciente.genero == 'Masculino' %}selected{% endif %}>Masculino</option>
+          <option {% if paciente.genero == 'Femenino' %}selected{% endif %}>Femenino</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Edad</label><input type="number" name="edad" value="{{ paciente.edad }}" required></div>
+      <div class="form-group">
+        <label>Tipo Sangre</label>
+        <select name="sangre" required>
+          <option {% if paciente.sangre == 'O+' %}selected{% endif %}>O+</option>
+          <option {% if paciente.sangre == 'A+' %}selected{% endif %}>A+</option>
+          <option {% if paciente.sangre == 'B+' %}selected{% endif %}>B+</option>
+          <option {% if paciente.sangre == 'AB+' %}selected{% endif %}>AB+</option>
+          <option {% if paciente.sangre == 'O-' %}selected{% endif %}>O-</option>
+          <option {% if paciente.sangre == 'A-' %}selected{% endif %}>A-</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-group"><label>Diagnóstico</label><input type="text" name="diagnostico" value="{{ paciente.diagnostico }}" required></div>
+      <div class="form-group">
+        <label>Estado del Paciente</label>
+        <select name="estado" required>
+          <option {% if paciente.estado == 'Estable' %}selected{% endif %}>Estable</option>
+          <option {% if paciente.estado == 'Crítico' %}selected{% endif %}>Crítico</option>
+          <option {% if paciente.estado == 'En Observación' %}selected{% endif %}>En Observación</option>
+        </select>
+      </div>
+    </div>
+    <button type="submit" class="btn-actualizar">Guardar Cambios</button>
+    <a href="/pacientes" class="btn-cancelar">Cancelar</a>
+  </form>
+</body>
+</html>

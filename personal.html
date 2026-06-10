@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style> body { font-family: 'Montserrat', sans-serif; margin: 0; background-color: transparent; color: rgb(40, 50, 65); } h2 { font-family: 'Playfair Display', serif; color: rgb(10, 34, 64); font-size: 32px; margin: 0 0 10px 0; } .texto-descripcion { line-height: 1.6; color: rgb(85, 100, 115); font-size: 15px; margin-bottom: 25px; } .contenedor-formulario { background-color: rgb(250, 252, 255); padding: 25px; border-radius: 12px; border: 1px solid rgb(225, 232, 240); margin-bottom: 30px; } .contenedor-formulario h3 { margin: 0 0 20px 0; color: rgb(10, 34, 64); font-size: 18px; } .form-row { display: flex; gap: 15px; margin-bottom: 15px; } .form-group { flex: 1; display: flex; flex-direction: column; } label { font-size: 11px; font-weight: 600; color: rgb(70, 85, 105); margin-bottom: 6px; text-transform: uppercase; } input, select { padding: 10px 14px; font-size: 14px; border: 1px solid rgb(200, 210, 225); border-radius: 6px; outline: none; } input:focus, select:focus { border-color: rgb(61, 169, 228); box-shadow: 0 0 0 3px rgba(61, 169, 228, 0.1); } .btn-registrar { background: linear-gradient(135deg, rgb(61, 169, 228) 0%, rgb(18, 54, 96) 100%); color: white; border: none; padding: 12px 24px; font-size: 15px; font-weight: 600; border-radius: 6px; cursor: pointer; } .seccion-tabla h3 { color: rgb(10, 34, 64); font-size: 20px; margin-bottom: 15px; font-family: 'Playfair Display', serif; } .tabla-responsiva { width: 100%; overflow-x: auto; border-radius: 10px; border: 1px solid rgb(225, 232, 240); } table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; } th { background-color: rgb(10, 34, 64); color: white; padding: 12px 15px; text-transform: uppercase; font-size: 12px; } td { padding: 12px 15px; border-bottom: 1px solid rgb(235, 240, 245); } tr:nth-child(even) { background-color: rgb(250, 252, 255); } @media(max-width:600px){ .form-row { flex-direction: column; gap: 10px; } } </style>
+</head>
+<body>
+  <h2>Control de Cuerpo Médico</h2>
+  <p class="texto-descripcion">Administre el alta de nuevos médicos especialistas y personal de enfermería en turno.</p>
+  
+  <div class="contenedor-formulario">
+    <h3>Registro de Nuevo Personal Médico</h3>
+    <form onsubmit="event.preventDefault(); alert('¡Médico dado de alta!');">
+      <div class="form-row">
+        <div class="form-group"><label>Nombre(s)</label><input type="text" placeholder="Ej. Gregory" required></div>
+        <div class="form-group"><label>Apellidos</label><input type="text" placeholder="Ej. House" required></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Especialidad</label><input type="text" placeholder="Ej. Cardiología" required></div>
+        <div class="form-group"><label>Cédula</label><input type="number" placeholder="Ej. 12345" required></div>
+      </div>
+      <button type="submit" class="btn-registrar">Dar de Alta Médico</button>
+    </form>
+  </div>
+
+  <div class="seccion-tabla">
+    <h3>Médicos y Especialistas en Turno (10 Total)</h3>
+    <div class="tabla-responsiva">
+      <table>
+        <thead><tr><th>Cédula Prof.</th><th>Médico Especialista</th><th>Especialidad</th><th>Turno Laboral</th><th>Consultorio</th></tr></thead>
+        <tbody>
+          <tr><td>REF-408923</td><td>Dr. Ricardo Arjona Ruiz</td><td>Cardiología Avanzada</td><td>Matutino</td><td>Consultorio A</td></tr>
+          <tr><td>REF-982311</td><td>Dra. Elena Rostova Vega</td><td>Pediatría Neonatal</td><td>Vespertino</td><td>Consultorio 204</td></tr>
+          <tr><td>REF-112233</td><td>Dr. Gregory House Lara</td><td>Infectología / Diagnóstico</td><td>Matutino</td><td>Consultorio 108</td></tr>
+          <tr><td>REF-445566</td><td>Dra. Meredith Grey Sosa</td><td>Cirugía General</td><td>Nocturno</td><td>Quirófano central</td></tr>
+          <tr><td>REF-778899</td><td>Dr. Stephen Strange Paz</td><td>Neurocirugía</td><td>Matutino</td><td>Consultorio 301</td></tr>
+          <tr><td>REF-554411</td><td>Dra. Karen Parker Wells</td><td>Dermatología</td><td>Vespertino</td><td>Consultorio 102</td></tr>
+          <tr><td>REF-223344</td><td>Dr. John Watson Field</td><td>Medicina Interna</td><td>Nocturno</td><td>Consultorio 105</td></tr>
+          <tr><td>REF-998877</td><td>Dra. Lisa Cuddy Moss</td><td>Endocrinología</td><td>Matutino</td><td>Dirección Médica</td></tr>
+          <tr><td>REF-665544</td><td>Dr. Derek Shepherd Cruz</td><td>Neurocirugía Pediátrica</td><td>Vespertino</td><td>Consultorio 302</td></tr>
+          <tr><td>REF-332211</td><td>Dra. Shaun Murphy Díaz</td><td>Cirugía Cardiovascular</td><td>Matutino</td><td>Quirófano B</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
